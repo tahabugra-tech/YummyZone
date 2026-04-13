@@ -1,0 +1,212 @@
+/* ------------------------------- */
+/* ------------------------------- */
+
+:root {
+    --bg: #f5f5f7;           /* Apple arka plan rengi */
+    --card: #ffffffcc;       /* hafif transparan beyaz */
+    --accent: #0071e3;       /* Apple mavi */
+    --danger: #e00e19;       /* Apple kırmızı */
+    --text-dark: #1d1d1f;    /* Koyu gri */
+    --text-secondary: #6e6e73;
+    --radius: 22px;
+    --shadow: 0 25px 50px rgba(0,0,0,0.1);
+}
+
+/* ----------------------- */
+/* GENEL BODY AYARLARI */
+/* ----------------------- */
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+
+    /* TÜM YAZILAR KALIN */
+    font-weight: 700;
+}
+
+
+/* ----------------------- */
+/* BAŞLIK */
+/* ----------------------- */
+
+.yemek_ismi {
+    font-size: 2rem;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 25px;
+    letter-spacing: -1px;
+    color: var(--text-dark);
+}
+
+/* ----------------------- */
+/* ----------------------- */
+
+.one_container {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 35px 30px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: var(--shadow);
+    backdrop-filter: saturate(180%) blur(20px);
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    animation: fadeIn 0.45s ease;
+}
+
+/* ----------------------- */
+/* SEPET ÖĞELER LİSTESİ */
+/* ----------------------- */
+
+.cart_items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 1rem;
+}
+
+.cart_items li {
+    background: rgba(255, 255, 255, 0.4);
+    padding: 18px 20px;
+    margin-bottom: 5px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.25s ease;
+    backdrop-filter: blur(10px);
+}
+
+.cart_items li:hover {
+    background: rgba(255,255,255,0.65);
+    transform: translateY(-2px);
+}
+
+/* ----------------------- */
+/*KALDIR BUTONU */
+/* ----------------------- */
+
+.remove_from_cart_btn {
+    padding: 8px 16px;
+    background: var(--danger);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.7rem;
+    transition: 0.25s ease;
+}
+
+.remove_from_cart_btn:hover {
+    background: #b00c15;
+    transform: translateY(-2px);
+}
+
+/* ----------------------- */
+/* TOPLAM FİYAT */
+/* ----------------------- */
+
+.toplamfiyat {
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    text-align: right;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+/* ----------------------- */
+/* SİPARİŞ FORMU (Tek kutu içi) */
+/* ----------------------- */
+
+.order_form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.order_form label {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: -5px;
+}
+
+.order_form input,
+.order_form textarea {
+    padding: 14px 16px;
+    font-size: 1.1rem;
+    border-radius: 14px;
+    border: 1px solid #d2d2d7;
+    background: #ffffff80;
+    color: var(--text-dark);
+    transition: 0.25s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.order_form input:focus,
+.order_form textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,113,227,0.2);
+    background: #fff;
+}
+
+/* ----------------------- */
+/* SİPARİŞ TAMAMLAMA BUTONU */
+/* ----------------------- */
+
+.order_form button[type="submit"] {
+    margin-top: 15px;
+    font-size: 1.5rem;
+    padding: 12px 26px;
+    border-radius: 50px;
+    border: none;
+    background: #e39816;
+    color: white;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.order_form button[type="submit"]:hover {
+    background: #005ac4;
+    transform: translateY(-3px);
+}
+
+/* ----------------------- */
+/*  GERİ DÖN BUTONU */
+/* ----------------------- */
+
+.back_link {
+    position: fixed;
+    top: 40px;
+    left: 20px;
+    background: none;
+    color: #e39816;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    text-decoration: none;
+    padding: 10px 15px;
+    transition: 0.25s ease-in-out;
+}
+
+.back_link:hover {
+    color: #004da8;
+    transform: translateX(-4px);
+}
+
+/* ----------------------- */
+/* ANİMASYON */
+/* ----------------------- */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+

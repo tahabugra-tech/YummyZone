@@ -1,0 +1,65 @@
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'order/menu.css' %}?v=7">
+{% endblock %}
+
+{% block content %}
+<body style="background: linear-gradient(rgba(0, 0, 0, 4), rgba(0, 0, 0, 0.04)), url('{{ restaurant.restaurant_background.url }}') no-repeat center center; background-size: cover; background-attachment: fixed;">
+
+<h1 class="restaurant_name">{{ restaurant.restaurant_name }} Menüsü</h1>
+
+<!-- Kategori Menüsü -->
+<ul class="yan_menu">
+  {% for cat in categories %}
+    <li>
+      <a href="?category={{ cat }}" class="baslik">
+        <div>
+          <h1 {% if cat == selected_category %} {% endif %}>
+            {{ cat }}
+          </h1>
+        </div>
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+
+<!-- Menü Öğeleri -->
+<ul class="menu_list">
+  {% for item in menu_items %}
+    <li class="menu_item">
+      <div class="menu_card">
+        {% if item.logo %}
+          <img src="{{ item.logo.url }}" alt="{{ item.food_name }}" class="menu_photo">
+        {% endif %}
+        <div class="menu_info">
+          <h3 class="food_name">{{ item.food_name }}</h3>
+          <p class="ingredients_name">{{ item.ingredients }}</p>
+          <p class="price">{{ item.price }} TL</p>
+
+          <!-- Sepete Ekle Butonu -->
+          <form action="{% url 'add_to_cart' item.id %}" method="post" style="margin-top: 10px;">
+            {% csrf_token %}
+            <button type="submit" class="add_to_cart_btn">Sepete Ekle</button>
+          </form>
+        </div>
+      </div>
+    </li>
+  {% empty %}
+    <li style="color: white;">Bu kategoride yemek bulunamadı!</li>
+  {% endfor %}
+</ul>
+
+<!-- Sepet ve Geri Dön -->
+<a href="{% url 'view_cart' restaurant_id=restaurant.id %}?next={{ request.get_full_path }}" class="cart-link">
+    🛒
+    {% if cart %}
+        <span class="cart-count">{{ cart|length }}</span>
+    {% endif %}
+</a>
+
+<a href="{% url 'dashboard' %}" class="back_link">← Geri Dön</a>
+
+</body>
+{% endblock %}
+

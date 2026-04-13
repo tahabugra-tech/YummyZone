@@ -1,0 +1,92 @@
+@font-face {
+    font-family: 'Sherman-1';
+    src: url('fonts/Sherman-Display.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Sherman-2';
+    src: url('fonts/Sherman-Italic.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Cool-1';
+    src: url('fonts/Coolvetica Hv Comp.otf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Cool-2';
+    src: url('fonts/Coolvetica Rg Cram.otf') format('truetype');
+}
+
+
+/* RENK PALETİ */
+:root {
+    --nly: #e39816;
+    --hyn: rgb(177, 28, 28);  /* Koyu kırmızı */
+    --beyaz: rgb(255, 255, 255);
+    --gri: #f7f7f7;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 50px;
+    background-color: #f9f9f9;
+}
+
+h1 {
+    color: var(--nly);
+    margin-bottom: 20px;
+}
+
+.sepet {
+    background-color: #fff;
+    width: 60%;
+    margin: 0 auto;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sipariş_ürünleri {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    font-size: 16px;
+}
+
+.sipariş_ürünleri:last-child {
+    border-bottom: none;
+}
+
+.toplamfiyat {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-top: 25px;
+}
+
+.siparişi_tamamla {
+    margin-top: 30px;
+}
+
+.checkout_button {
+    display: inline-block;
+    text-decoration: none;
+    background-color: var(--nly);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.checkout_button:hover {
+    background-color: #0056b3;
+}
+
+

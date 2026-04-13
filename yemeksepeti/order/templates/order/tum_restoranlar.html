@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Tüm Restoranlar - YummyZONE</title>
+    <link rel="stylesheet" href="{% static 'order/anasayfa.css' %}?v=47">
+</head>
+<body>
+    <h1 style="text-align:center; margin-top:30px;">🍽️ Tüm Restoranlar</h1>
+
+    <div class="restaurant-list" style="display:flex; flex-wrap:wrap; justify-content:center; margin-top:20px;">
+        {% for r in restoranlar %}
+            <div class="restaurant-card" style="width:250px; margin:15px; background:#fff; border-radius:15px; padding:15px; text-align:center; box-shadow:0 0 10px rgba(0,0,0,0.1);">
+                <h3>{{ r.restaurant_name }}</h3>
+                <p>{{ r.restaurant_category }}</p>
+                <a href="{% url 'restaurant_menu' r.id %}" style="color:#f3c623; text-decoration:none;">Menüyü Gör</a>
+            </div>
+        {% empty %}
+            <p>Henüz restoran bulunamadı.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

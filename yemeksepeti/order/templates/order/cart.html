@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ürünler</title>
+    <link rel="stylesheet" href="{% static 'order/cart.css' %}?v=3">
+</head>
+<body>
+
+<div class="sepet">
+<h1>Ürünler</h1>
+
+<ul>
+  {% for item in cart %}
+    <li class="sipariş_ürünleri">{{ item.name }} - {{ item.price }} TL</li>
+  {% endfor %}
+</ul>
+</div>
+<p class="toplamfiyat">Toplam: {{ total_price }} TL</p>
+
+<div class="siparişi_tamamla">
+<a href="{% url 'checkout' %}" class="checkout_button">Siparişi Tamamla</a>
+</div>
+</body>
+</html>

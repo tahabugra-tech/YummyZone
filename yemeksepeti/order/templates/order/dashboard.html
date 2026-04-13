@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>YummyZONE</title>
+    <link rel="stylesheet" href="{% static 'order/anasayfa.css' %}?v=52">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <ul>
+        <li><a href="#panel1">Anasayfa</a></li>
+        <li><a href="#panel2">Kampanyalar</a></li>
+        <li><a href="#panel3">Restoranlar</a></li>
+        <li><a href="#panel4">Hakkımızda</a></li>
+        <li><a href="#panel5">İletişim</a></li>
+
+        {% if not user.is_authenticated %}
+            <li class="auth-btn">
+                <a href="{% url 'login' %}" style="color:white;">Giriş Yap</a>
+            </li>
+            <li class="auth-btn">
+                <a href="{% url 'register' %}" class="register-btn">
+                    Hesap Oluştur
+                </a>
+            </li>
+        {% else %}
+            <li class="auth-btn">
+                <details>
+                    <summary style="color:white; cursor:pointer;">
+                        👤 {{ user.username }}
+                    </summary>
+
+                    <div class="account-box">
+                        <form method="post" action="{% url 'update_address' %}">
+                            {% csrf_token %}
+
+                            <label style="color:white;">Adres</label>
+
+                            <div class="address-edit">
+                                <textarea name="address" rows="3">{{ user.userprofile.address }}</textarea>
+
+                                <button
+                                    type="submit"
+                                    class="edit-btn"
+                                    title="Adresi Güncelle"
+                                >
+                                    ✏️
+                                </button>
+                            </div>
+                        </form>
+
+                        <a href="{% url 'logout' %}" style="color:#f3c623;">
+                            Çıkış
+                        </a>
+                    </div>
+                </details>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+
+<!-- PANEL 1 -->
+<section id="panel1" class="panel-1">
+    <h1 class="header">YummyZONE’a Hoş Geldin!</h1>
+    <p class="text">Şehrindeki en iyi restoranları keşfetmeye hazır mısın?</p>
+
+    <video autoplay muted loop id="bg-video">
+        <source src="/media/video.MOV" type="video/mp4">
+    </video>
+
+    <form method="GET" action="#panel3" class="search-panel1">
+        <input
+            type="text"
+            name="search"
+            placeholder="Restoran adı, kategori veya yemek ara..."
+            value="{{ search|default_if_none:'' }}"
+        >
+        <button type="submit">Ara</button>
+    </form>
+
+    <div>
+        <a href="?category=Burger#panel3" style="color:#fff; margin:0 10px;"><i class="fa-solid fa-burger"></i> Burger</a>
+        <a href="?category=Pizza#panel3" style="color:#fff; margin:0 10px;"><i class="fa-solid fa-pizza-slice"></i> Pizza</a>
+        <a href="?category=Döner#panel3" style="color:#fff; margin:0 10px;"><i class="fa-solid fa-bowl-food"></i> Döner</a>
+        <a href="?category=Köfte#panel3" style="color:#fff; margin:0 10px;"><i class="fa-solid fa-drumstick-bite"></i> Köfte</a>
+        <a href="?category=Makarna#panel3" style="color:#fff; margin:0 10px;"><i class="fa-solid fa-bowl-rice"></i> Makarna</a>
+        <a href="?category=Çiğköfte#panel3" style="color:#fff; margin:0 10px;"><i class="fa-solid fa-seedling"></i> Çiğköfte</a>
+        <a href="?category=Tavuk-Pilav#panel3" style="color:#fff; margin:0 10px;"><i class="fa-solid fa-plate-wheat"></i> Tavuk-Pilav</a>
+    </div>
+</section>
+
+<!-- PANEL 2 -->
+<section id="panel2" class="panel panel-2">
+    <p1 class="text">Aradığın Popüler Lezzetler YummyZone'da</p1><br>
+    <p2 class="text">Hemen siparişini ver, lezzetin kapına gelsin!</p2>
+</section>
+
+<!-- PANEL 3 – RESTORANLAR -->
+<section id="panel3" class="panel-3">
+    <h2 class="title">Restoranlar</h2>
+
+    {% if search or request.GET.category %}
+        <div style="margin-bottom: 20px;">
+            <a
+                href="{% url 'dashboard' %}#panel3"
+                style="background:#f3c623; padding:10px 20px; border-radius:10px; color:black; text-decoration:none;"
+            >
+                Tüm Restoranları Göster
+            </a>
+        </div>
+    {% endif %}
+
+    {% if search %}
+        <h3 style="color:white;">“{{ search }}” için sonuçlar:</h3>
+    {% endif %}
+
+    <div class="restaurant-container" id="restaurantContainer">
+        {% for restaurant in restaurants %}
+            <div class="restaurant-card">
+                {% if restaurant.logo %}
+                    <img src="{{ restaurant.logo.url }}" alt="{{ restaurant.restaurant_name }}">
+                {% else %}
+                    <img src="{% static 'order/no-image.jpg' %}" alt="No image">
+                {% endif %}
+
+                <h3>{{ restaurant.restaurant_name }}</h3>
+
+                <!-- ⭐ RESTORAN PUANI -->
+                <p style="color:#f3c623; font-weight:bold;">
+                    ⭐ {{ restaurant.restaurant_point }}
+                </p>
+
+                <a href="{% url 'restaurant_menu' restaurant.id %}" class="menu-btn">
+                    Menüyü Gör
+                </a>
+            </div>
+        {% empty %}
+            {% if search %}
+                <p style="color:white; font-size:20px;">Restoran bulunamadı.</p>
+            {% else %}
+                <p style="color:white;">Henüz restoran eklenmemiş.</p>
+            {% endif %}
+        {% endfor %}
+    </div>
+</section>
+
+<!-- PANEL 4 -->
+<section id="panel4" class="panel-4">
+    <video autoplay muted loop id="bg-video1">
+        <source src="/media/video2.mp4" type="video/mp4">
+    </video>
+    <h1>YUMMYZONE 2025 YILINDA KURULMUŞ BİR ONLINE YEMEK PLATFORMUDUR!</h1>
+</section>
+
+<!-- PANEL 5 -->
+<section id="panel5" class="panel-5">
+    <h2>📞 İletişim</h2>
+    <p>
+        Bizimle iletişime geçmek için
+        <a href="mailto:tahabugra1967@gmail.com" style="color:#f3c623;">buraya tıkla</a>.
+    </p>
+</section>
+
+<footer>
+    YummyZONE © 2025 Tüm hakları saklıdır.<br>
+    TAHA BUĞRA ŞEN
+</footer>
+
+</body>
+</html>

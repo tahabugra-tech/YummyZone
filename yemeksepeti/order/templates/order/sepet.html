@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Sepet - Ödeme</title>
+    <link rel="stylesheet" href="{% static 'order/sepet.css' %}?v=10">
+</head>
+<body>
+
+<h2 class="yemek_ismi">Sepetiniz</h2>
+
+<div class="one_container">
+
+    <ul class="cart_items">
+        {% for item in cart %}
+        <li>
+            <span>
+    {{ item.name }}
+    {% if item.quantity > 1 %}
+        ({{ item.quantity }} adet)
+    {% endif %}
+    -
+    {% widthratio item.price 1 item.quantity %} TL
+</span>
+
+            <form method="post" class="remove_form">
+                {% csrf_token %}
+                <button type="submit" name="remove_item" value="{{ item.id }}" class="remove_from_cart_btn">
+                    Kaldır
+                </button>
+            </form>
+        </li>
+        {% empty %}
+        <li>Sepetiniz boş.</li>
+        {% endfor %}
+    </ul>
+
+    {% if cart %}
+    <p class="toplamfiyat">Toplam Fiyat: {{ total_price }} TL</p>
+
+    <form method="post" class="order_form">
+        {% csrf_token %}
+
+        <label>İsim:</label>
+        <input type="text" name="name" required>
+
+        <label>Adres:</label>
+
+        <textarea name="address" required>{{ address }}</textarea>
+
+        <button type="submit" name="complete_order">Siparişi Tamamla</button>
+    </form>
+    {% endif %}
+
+</div>
+
+<a href="{{ request.GET.next|default:'/' }}" class="back_link">← Geri Dön</a>
+
+</body>
+</html>

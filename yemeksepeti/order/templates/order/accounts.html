@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hesap</title>
+    <link rel="stylesheet" href="{% static 'order/anasayfa.css' %}">
+</head>
+<body style="background:#111; color:white;">
+
+<div style="max-width:400px;margin:100px auto;background:#222;padding:30px;border-radius:12px;">
+
+    {% if request.path == "/accounts/register/" %}
+        <h2 style="text-align:center;">Hesap Oluştur</h2>
+    {% else %}
+        <h2 style="text-align:center;">Giriş Yap</h2>
+    {% endif %}
+
+    {% if error %}
+        <p style="color:red;text-align:center;">{{ error }}</p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Kullanıcı adı"
+            required
+            style="width:100%;padding:10px;margin-bottom:10px;"
+        >
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Şifre"
+            required
+            style="width:100%;padding:10px;margin-bottom:10px;"
+        >
+
+
+        {% if request.path == "/accounts/register/" %}
+            <textarea
+                name="address"
+                placeholder="Adres"
+                required
+                style="width:100%;padding:10px;margin-bottom:20px;"
+            ></textarea>
+        {% endif %}
+
+        <button
+            type="submit"
+            style="width:100%;padding:10px;background:#fff;color:#000;border:none;border-radius:20px;font-weight:bold;"
+        >
+            {% if request.path == "/accounts/register/" %}
+                Hesap Oluştur
+            {% else %}
+                Giriş Yap
+            {% endif %}
+        </button>
+    </form>
+
+    <div style="text-align:center;margin-top:15px;">
+        {% if request.path == "/accounts/register/" %}
+            <a href="{% url 'login' %}" style="color:#f3c623;">Zaten hesabın var mı? Giriş Yap</a>
+        {% else %}
+            <a href="{% url 'register' %}" style="color:#f3c623;">Hesabın yok mu? Hesap Oluştur</a>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>
